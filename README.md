@@ -1,35 +1,41 @@
-# Lukman Store: toko akun game dan jasa, pembayaran QRIS
+# Lukman Store: game accounts and services, QRIS payment
 
-Situs statis (HTML + CSS + JS vanilla, tanpa framework, tanpa font eksternal).
-Live di Vercel, project `lukman-store`. Arah desain: `DESIGN.md`.
+A static site (vanilla HTML + CSS + JS, no framework, no external fonts).
+Live on Vercel, project `lukman-store`. Design direction: `DESIGN.md`.
 
-## File
-- `index.html`: struktur + konten toko
-- `styles.css`: semua gaya
-- `app.js`: **data produk + nomor WhatsApp + keranjang** (satu-satunya file yang perlu diedit)
-- `qris-qr.jpg`: kode QRIS resmi Lukman Store (NMID ID1025424954085), crop dari cetakan A5
+Live: https://lukman-store.vercel.app
+
+## Files
+
+- `index.html`: store structure and content
+- `styles.css`: all styling
+- `app.js`: **product data + WhatsApp number + cart** (the only file that needs editing)
+- `qris-qr.jpg`: the official Lukman Store QRIS code, cropped from an A5 print
 - `vercel.json`: security headers
 
-## Yang harus diisi (2 menit)
-1. **Nomor WhatsApp toko**, sudah diisi: 085156084217 (nomor kedua, khusus store).
-   Ada di `app.js`, `waNumber: "6285156084217"`.
-2. **Akun game**, ubah/tambah/hapus entri di array `PRODUCTS` di `app.js`
-   (nama, game, spesifikasi, harga; stok selalu 1 karena tiap akun unik).
-   Foto/screenshot akun: tambahkan field `img: "nama-file.jpg"` lalu letakkan
-   file gambarnya di folder ini.
-3. **Jasa**, 7 jasa ada di `index.html`, bagian `#jasa` (joki rank MLBB
-   + 6 jasa website). Ubah daftar/isi jasanya di sana; harga ditanyakan via
-   WhatsApp (tanpa harga tetap).
+## What to fill in
 
-## Deploy ulang setelah edit
-Edit file di folder ini, lalu deploy ulang ke Vercel (project `lukman-store`,
-target production), file yang sama, deployment baru.
+1. **Store WhatsApp number**: set in `app.js` as `waNumber`.
+2. **Game accounts**: add, edit, or remove entries in the `PRODUCTS` array in
+   `app.js` (name, game, specifications, price; stock is always 1 because each
+   account is unique). For an account photo/screenshot, add an
+   `img: "file-name.jpg"` field and put the image file in this folder.
+3. **Services**: 7 services live in `index.html`, section `#jasa` (MLBB rank
+   boosting + 6 website services). Edit the list there; prices are quoted via
+   WhatsApp (no fixed price).
 
-## Verifikasi bisnis
-Screenshot halaman ini (beranda + bagian Bayar QRIS + daftar produk) bisa
-dipakai sebagai bukti usaha: nama toko, NMID, kode QRIS, daftar produk +
-stok, dan cara pemesanan, semua terlihat di satu situs.
+## Redeploy after editing
 
-## Catatan penulisan
-Situs ini tidak menyebut penyedia pembayaran apa pun, hanya "QRIS".
-Jangan tambahkan nama penyedia ke copy situs.
+Edit the files in this folder, then redeploy to Vercel (project
+`lukman-store`, production target): same files, new deployment.
+
+## Business verification
+
+A screenshot of this page (home + Pay QRIS section + product list) works as
+proof of business: store name, QRIS code, product list with stock, and how to
+order are all visible on one site.
+
+## Copy note
+
+The site never names a payment provider, only "QRIS". Do not add a provider
+name to the site copy.
