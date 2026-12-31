@@ -1,6 +1,11 @@
 // Click-through test Lukman Store (R-35). Jalankan: node test-clickthrough.cjs
 // Server lokal harus jalan di http://127.0.0.1:8322 (python3 -m http.server 8322).
-const { chromium } = require('/home/hatch/workspace/custom-skills/ui-ux-pro-max/node_modules/playwright');
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch (e) {
+  ({ chromium } = require(process.env.PLAYWRIGHT_PATH || '/home/hatch/workspace/custom-skills/ui-ux-pro-max/node_modules/playwright'));
+}
 const BASE = 'http://127.0.0.1:8322/';
 const results = [];
 function check(name, ok, detail = '') { results.push({ name, ok, detail }); console.log((ok ? 'PASS' : 'FAIL') + ' | ' + name + (detail ? ' | ' + detail : '')); }

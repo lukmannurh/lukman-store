@@ -1,6 +1,11 @@
 // Sweep responsif Lukman Store: semua lebar umum + landscape.
 // Jalankan: node test-responsive.cjs (server lokal 127.0.0.1:8322 harus jalan)
-const { chromium } = require('/home/hatch/workspace/custom-skills/ui-ux-pro-max/node_modules/playwright');
+let chromium;
+try {
+  ({ chromium } = require('playwright'));
+} catch (e) {
+  ({ chromium } = require(process.env.PLAYWRIGHT_PATH || '/home/hatch/workspace/custom-skills/ui-ux-pro-max/node_modules/playwright'));
+}
 const BASE = 'http://127.0.0.1:8322/';
 const WIDTHS = [
   { w: 320, h: 568, name: '320-iphone-se' },
